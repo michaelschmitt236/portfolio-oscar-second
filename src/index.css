@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smooth slate: lifted charcoal page, warm off-white type, one cobalt accent.
+   Background saturation stays under 15%. HSL only.
+   Text pairs are at least 4.5:1; control borders are at least 3:1. */
+@layer base {
+  :root {
+    --background: 222 11% 18%;
+    --foreground: 40 26% 94%;
+
+    --card: 222 11% 22%;
+    --card-foreground: 40 26% 94%;
+
+    --popover: 222 11% 22%;
+    --popover-foreground: 40 26% 94%;
+
+    --primary: 222 100% 78%;
+    --primary-foreground: 222 18% 12%;
+
+    --secondary: 222 10% 26%;
+    --secondary-foreground: 40 26% 94%;
+
+    --muted: 222 10% 26%;
+    --muted-foreground: 40 10% 78%;
+
+    --accent: 222 28% 30%;
+    --accent-foreground: 222 100% 90%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 10% 36%;
+    --input: 220 9% 54%;
+    --ring: 222 100% 78%;
+
+    /* Raised panels (diagram, chips): one step lighter and cooler than the page */
+    --ink: 222 14% 23%;
+    --ink-raised: 222 12% 27%;
+    --ink-foreground: 40 26% 95%;
+    --ink-muted: 220 10% 80%;
+    --ink-border: 222 10% 40%;
+    --ink-accent: 222 100% 80%;
+
+    --radius: 0.625rem;
+  }
+
+  .on-ink {
+    --ring: 222 100% 80%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.35);
+    color: hsl(var(--foreground));
+  }
+
+  /* Fixed header height + breathing room for direct #section links */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image: linear-gradient(hsl(var(--border) / 0.65) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.65) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .bg-grid-ink {
+    background-image: linear-gradient(hsl(var(--ink-border) / 0.6) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--ink-border) / 0.6) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+/* One line of the hero report fills from the left, then clears before the next line. */
+@keyframes read-sweep {
+  0% {
+    transform: scaleX(0);
+  }
+  8% {
+    transform: scaleX(1);
+  }
+  10% {
+    transform: scaleX(1);
+  }
+  11% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+.reading-sweep {
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: read-sweep 8.8s linear infinite;
+  animation-fill-mode: backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html {
+    color-scheme: light;
+  }
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 22% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 22% 11%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 222 22% 11%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 222 9% 36%;
+    --primary: 228 72% 40%;
+    --primary-foreground: 0 0% 100%;
+    --border: 40 11% 82%;
+    --input: 40 11% 70%;
+  }
+  body {
+    background: white;
+    color: hsl(222 22% 11%);
+  }
+  @page {
+    margin: 14mm;
+  }
+}
